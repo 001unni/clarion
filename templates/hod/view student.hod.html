@@ -1,0 +1,59 @@
+
+{% extends 'hod/hod_home.html'%}
+{% block body %}
+
+  <div class="container mt-5">
+    <h3 class="mb-4"><b>STUDENTS</b>
+    </h3>
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" id="complaintTable">
+        <thead class="table-light">
+
+        <tr>
+          <th>Sl/No</th>
+          <th>Name</th>
+            <th>Photo</th>
+            <th>Course</th>
+          <th>Email</th>
+          <th>Gender</th>
+          <th>Phone</th>
+        </tr>
+
+        </thead>
+        <tbody>
+          <!-- Sample Data Rows -->
+        {% for i in data %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.name }}</td>
+            <td><img src="{{ i.photo }}" height="100px" width="100px"></td>
+          <td>{{ i.COURSE.course_name }}</td>
+          <td>{{ i.email }}</td>
+          <td>{{ i.gender }}</td>
+          <td>{{ i.phone }}</td>
+          </tr>
+        {% endfor %}
+
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+
+    // Initialize DataTable and bind filter events
+    $(document).ready(function () {
+      const table = $('#complaintTable').DataTable({
+        pageLength: 10
+      });
+
+    });
+  </script>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,59 @@
+{% extends 'staff/staff_home.html' %}
+{% block body %}
+<div class="container mt-5 d-flex justify-content-center align-items-center">
+  <div class="card shadow-lg border-0 rounded-4" style="width: 380px; background: #ffffff;">
+    <div class="card-body text-center p-4">
+
+      <!-- Profile Photo -->
+      <div class="position-relative d-inline-block mb-3">
+        <img src="{{ data.photo }}"
+             alt="Profile Photo"
+             class="rounded-circle border border-3 border-primary shadow-sm"
+             style="width: 120px; height: 120px; object-fit: cover;">
+      </div>
+
+      <!-- Name -->
+      <h2 class="card-title mt-3 mb-1 text-primary fw-semibold">
+        {{ data.name }}
+      </h2>
+
+        <h4 class="card-title mt-3 mb-1 text-primary fw-semibold">
+        {{ data.DEPARTMENT.department_name }}
+      </h4>
+
+
+      <!-- Email -->
+      <p class="text-muted mb-3">
+        <i class="bi bi-envelope-fill me-2 text-secondary"></i>{{ data.email }}
+      </p>
+
+      <!-- Phone -->
+      <p class="text-muted mb-4">
+        <i class="bi bi-telephone-fill me-2 text-secondary"></i>{{ data.phone }}
+      </p>
+
+      <!-- Action Button -->
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    min-height: 100vh;
+  }
+
+  .card {
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+</style>
+{% endblock %}
